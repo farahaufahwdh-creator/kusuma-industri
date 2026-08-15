@@ -1,0 +1,244 @@
+/* ==========================================================================
+   TEMA ADMIN KUSUMA INDUSTRI
+   --------------------------------------------------------------------------
+   Warna, font, dan gaya sidebar/topbar di-reskin supaya senada dengan tema
+   admin "Kusuma Agrowisata" (hijau tua + emas, Playfair Display untuk judul).
+   Menu & fungsi di layout.php TIDAK diubah, ini murni reskin visual.
+========================================================================== */
+:root {
+  --primary-green: #172b1b;
+  --accent-gold: #aa9154;
+  --text: #17150f;
+  --text-soft: #707070;
+  --border: #e6e2de;
+  --sidebar-w: 260px;
+  --font-sans: 'Inter', 'Segoe UI', -apple-system, sans-serif;
+  --font-serif: 'Playfair Display', serif;
+
+  /* alias supaya kompatibel dengan nama variabel lama */
+  --indigo: var(--primary-green);
+  --indigo-dark: #0d1a10;
+  --indigo-light: #f3efe8;
+}
+* {
+  box-sizing: border-box;
+}
+html, body {
+  margin: 0;
+  height: 100%;
+  /* Body TIDAK ikut scroll -- cuma .admin-content di dalam yang scroll.
+     Ini sengaja biar sidebar gak "numpuk"/kegandain kalau di-screenshot
+     pakai tool full-page-capture (sidebar position:sticky + body yang
+     ikut discroll bikin tool stitching nangkep sidebar itu berkali-kali). */
+  overflow: hidden;
+  font-family: var(--font-sans);
+  background: #fcfbfa;
+  color: var(--text);
+}
+
+.admin-wrap {
+  display: flex;
+  height: 100vh;
+}
+
+.admin-sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  background: var(--primary-green);
+  color: #fff;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 28px 22px;
+}
+.sidebar-brand {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  padding: 0 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sidebar-brand-subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 1.5px;
+  color: var(--accent-gold);
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 0 0 20px 34px;
+}
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+}
+.sidebar-nav a {
+  color: rgba(255, 255, 255, 0.65);
+  text-decoration: none;
+  padding: 11px 14px;
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 10px;
+  border-left: none;
+  transition: all 0.15s ease;
+}
+.sidebar-nav a i {
+  font-size: 16px;
+  width: 20px;
+  text-align: center;
+}
+.sidebar-nav a:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+.sidebar-nav a.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-weight: 600;
+}
+.sidebar-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.15);
+  margin: 14px 4px;
+}
+
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.admin-topbar {
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 30px;
+}
+.admin-topbar h1 {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  margin: 0;
+  font-weight: 700;
+  color: var(--text);
+}
+.admin-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 26px 30px 60px;
+}
+
+.card-panel {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 24px;
+}
+.btn-indigo {
+  background: var(--primary-green);
+  border-color: var(--primary-green);
+  color: #fff;
+}
+.btn-indigo:hover {
+  background: var(--indigo-dark);
+  border-color: var(--indigo-dark);
+  color: #fff;
+}
+.table thead th {
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-soft);
+  border-bottom-width: 1px;
+}
+.table td {
+  vertical-align: middle;
+  font-size: 14px;
+}
+.thumb {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+.badge-soft {
+  background: var(--indigo-light);
+  color: var(--primary-green);
+  font-weight: 600;
+  font-size: 11.5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.varian-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.varian-row .thumb-preview {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+/* Perbaikan modal panjang (misal form Produk dgn banyak varian) supaya
+   tombol Simpan/Update di footer SELALU keliatan & bisa di-scroll,
+   di ukuran layar/zoom berapapun -- gak ngandelin default Bootstrap aja. */
+.modal-dialog-scrollable .modal-content {
+  max-height: none !important;
+  overflow: visible !important;
+}
+.modal-dialog-scrollable .modal-body {
+  max-height: none !important;
+  overflow-y: visible !important;
+}
+
+/* Kartu upload gambar tunggal (dipakai di halaman Keunggulan utk foto
+   tengah section "Kenapa Pilih Kusuma") */
+.gambar-tunggal-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.gambar-tunggal-card .preview {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fcfbfa;
+}
+
+/* Mode embed (dibuka di dalam <iframe> pembungkus, mis. dashboard
+   Kusuma ID) -- sidebar & topbar sengaja disembunyikan dari layout.php,
+   jadi konten cukup ambil lebar penuh tanpa jarak kosong sisa sidebar. */
+body.is-embed .admin-content {
+  padding: 18px 20px 30px;
+}
+
+@media (max-width: 900px) {
+  .admin-sidebar {
+    position: fixed;
+    left: -280px;
+    z-index: 50;
+    transition: left 0.2s ease;
+  }
+  .admin-sidebar.is-open {
+    left: 0;
+  }
+  .admin-main {
+    width: 100%;
+  }
+}
